@@ -46,7 +46,11 @@ class Course:
         return
 
     def deactivate(self):
-        return
+        if self.status == CourseStatus.IN_ACTIVE:
+            raise ValueError("Course Already deactivated")
+        self.status = CourseStatus.IN_ACTIVE
 
     def activate(self):
-        return
+        if self.status == CourseStatus.ACTIVE:
+            raise ValueError("Course Already activated")
+        self.status = CourseStatus.ACTIVE
